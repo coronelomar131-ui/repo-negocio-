@@ -8,6 +8,10 @@
     {
       "name": "mini-baila",
       "source": "./mods/mini-baila"
+    },
+    {
+      "name": "medianoche",
+      "source": "./mods/medianoche"
     }
   ]
 }
