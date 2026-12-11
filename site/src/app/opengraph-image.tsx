@@ -14,7 +14,7 @@ export default function ImagenSocial() {
         {lineas.slice(0, 12).map((i) => <div key={"h" + i} style={{ position: "absolute", top: i * 56, left: 0, height: 1, width: 1200, background: "rgba(29,27,24,0.07)" }} />)}
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <div style={{ width: 64, height: 64, borderRadius: 14, background: "#1d1b18", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <svg width="44" height="44" viewBox="0 0 40 40"><path d="M11 13h18M20 13v15" stroke="#d9531e" strokeWidth="4.4" strokeLinecap="round" fill="none" /><circle cx="20" cy="30" r="2.6" fill="#fbf8f2" /></svg>
+            <svg width="34" height="32" viewBox="300 300 512 480"><rect x="300" y="300" width="420" height="96" fill="#fbf8f2" /><rect x="420" y="300" width="100" height="480" fill="#fbf8f2" /><path d="M560 396 h80 a192 192 0 0 1 0 384 h-80 v-96 h80 a96 96 0 0 0 0 -192 h-80 z" fill="#d9531e" /></svg>
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 34, fontWeight: 800, color: "#1d1b18" }}>Taller Digital</span>
