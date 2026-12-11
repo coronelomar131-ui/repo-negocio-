@@ -35,6 +35,7 @@ export function Pie() {
           <a href="#como-trabajo" className="subraya-hover hover:text-hoja">Cómo trabajo</a>
           <a href="#pagar" className="subraya-hover hover:text-hoja">Pagar</a>
           <a href={ligaWhatsApp("Hola Omar.")} target="_blank" rel="noopener" className="subraya-hover hover:text-hoja">WhatsApp {SITIO.whatsappVisible}</a>
+          <a href={`mailto:${SITIO.correo}`} className="subraya-hover hover:text-hoja">{SITIO.correo}</a>
           <a href="/aviso-de-privacidad" className="subraya-hover hover:text-hoja">Aviso de privacidad</a>
         </nav>
       </div>

@@ -18,6 +18,7 @@ const datos = {
   description: "Sistemas a la medida para negocios mexicanos: ventas, inventario, notas, cocina, caja y cobranza.",
   url: SITIO.url,
   telephone: SITIO.whatsappVisible,
+  email: SITIO.correo,
   areaServed: "MX",
   founder: { "@type": "Person", name: "Omar" },
 };

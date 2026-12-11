@@ -22,7 +22,7 @@ export default function AvisoDePrivacidad() {
           <section>
             <h2>Quién es responsable de tus datos</h2>
             {/* TODO(Omar): poner nombre completo y domicilio para recibir notificaciones, como pide la ley */}
-            <p>Omar, que trabaja con el nombre comercial Taller Digital by Omar ({SITIO.zona}), es responsable del uso y protección de tus datos personales. Contacto: WhatsApp {SITIO.whatsappVisible}.</p>
+            <p>Omar, que trabaja con el nombre comercial Taller Digital by Omar ({SITIO.zona}), es responsable del uso y protección de tus datos personales. Contacto: WhatsApp {SITIO.whatsappVisible} o correo {SITIO.correo}.</p>
           </section>
           <section>
             <h2>Qué datos pedimos</h2>
@@ -42,7 +42,7 @@ export default function AvisoDePrivacidad() {
           </section>
           <section>
             <h2>Tus derechos</h2>
-            <p>Puedes pedir en cualquier momento ver tus datos, corregirlos, que los borremos o que dejemos de usarlos (derechos ARCO), o retirar tu consentimiento. Escríbenos por WhatsApp al {SITIO.whatsappVisible}; te respondemos en un plazo máximo de 20 días hábiles.</p>
+            <p>Puedes pedir en cualquier momento ver tus datos, corregirlos, que los borremos o que dejemos de usarlos (derechos ARCO), o retirar tu consentimiento. Escríbenos por WhatsApp al {SITIO.whatsappVisible} o a {SITIO.correo}; te respondemos en un plazo máximo de 20 días hábiles.</p>
           </section>
           <section>
             <h2>Cambios a este aviso</h2>
