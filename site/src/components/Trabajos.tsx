@@ -46,7 +46,7 @@ export function Trabajos() {
               </ul>
               <p className="mt-6 border-l-2 border-naranja pl-3 text-sm text-tinta-3">{c.nota}</p>
             </Revelar>
-            <Revelar retraso={120}>{c.demo}</Revelar>
+            <Revelar retraso={120}><div data-puntero="Pruébalo">{c.demo}</div></Revelar>
           </article>
         ))}
       </div>

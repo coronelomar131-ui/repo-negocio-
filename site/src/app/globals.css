@@ -200,3 +200,26 @@ body {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .vidrio, .barra[data-vidrio] { background: var(--hoja); }
 }
+
+/* Puntero con contexto (solo mouse): aro que sigue al cursor; crece y dice qué hace sobre lo que se puede usar */
+.puntero { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; will-change: transform; }
+.puntero-aro {
+  position: absolute; left: 0; top: 0; display: grid; place-items: center;
+  width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 999px;
+  border: 1.5px solid color-mix(in oklch, var(--tinta) 55%, transparent);
+  opacity: 0; transform: scale(0.95);
+  transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out), width 220ms var(--ease-out), height 220ms var(--ease-out), margin 220ms var(--ease-out), background-color 200ms ease, border-color 200ms ease;
+}
+.puntero[data-visible] .puntero-aro { opacity: 1; transform: scale(1); }
+.puntero[data-activo] .puntero-aro { width: 44px; height: 44px; margin: -22px 0 0 -22px; border-color: var(--naranja); background: color-mix(in oklch, var(--naranja) 10%, transparent); }
+.puntero[data-texto] .puntero-aro { width: auto; height: 30px; margin: 18px 0 0 14px; padding: 0 12px; border-color: transparent; background: var(--tinta); }
+.puntero-aro span { font: 600 12px/1 var(--font-cuerpo, inherit); letter-spacing: .02em; color: var(--hoja); white-space: nowrap; }
+.puntero:not([data-texto]) .puntero-aro span { display: none; }
+.puntero[data-presion] .puntero-aro { transform: scale(0.88); }
+
+/* Celular: onda al tocar y la palabra del contexto */
+.toque { position: fixed; z-index: 60; pointer-events: none; }
+.toque-onda { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 999px; border: 2px solid var(--naranja); animation: onda 600ms var(--ease-out) forwards; }
+.toque-texto { position: absolute; left: 0; top: -54px; transform: translateX(-50%); padding: 6px 10px; border-radius: 999px; background: var(--tinta); color: var(--hoja); font-size: 12px; font-weight: 600; white-space: nowrap; animation: etiqueta 900ms var(--ease-out) forwards; }
+@keyframes onda { from { opacity: 0.9; transform: scale(0.6); } to { opacity: 0; transform: scale(1.6); } }
+@keyframes etiqueta { 0% { opacity: 0; transform: translate(-50%, 6px); } 20% { opacity: 1; transform: translate(-50%, 0); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -4px); } }

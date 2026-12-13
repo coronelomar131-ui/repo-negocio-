@@ -20,7 +20,7 @@ export function ArmaTuSistema() {
   const mensaje = `Hola Omar, vi tu página de Taller Digital.${giro ? ` Tengo un negocio: ${giro.toLowerCase()}.` : ""}${marcadas.length ? ` Me interesa un sistema con: ${marcadas.join(", ")}.` : ""} ¿Me cotizas?`;
 
   return (
-    <section id="arma" aria-labelledby="arma-t" className="border-y border-linea bg-papel-2/60">
+    <section id="arma" data-puntero="Márcalo" aria-labelledby="arma-t" className="border-y border-linea bg-papel-2/60">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
         <Revelar className="max-w-3xl">
           <p className="etiqueta text-naranja">Arma tu sistema</p>

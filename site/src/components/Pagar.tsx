@@ -36,7 +36,7 @@ export function Pagar() {
   }
 
   return (
-    <section id="pagar" aria-labelledby="pagar-t" className="bg-tinta text-hoja">
+    <section id="pagar" data-puntero="Pagar" aria-labelledby="pagar-t" className="bg-tinta text-hoja">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:py-28">
         <Revelar>
           <p className="etiqueta text-naranja">Pagar en línea</p>

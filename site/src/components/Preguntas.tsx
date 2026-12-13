@@ -15,7 +15,7 @@ const PREGUNTAS = [
 
 export function Preguntas() {
   return (
-    <section id="preguntas" aria-labelledby="preguntas-t" className="border-t border-linea">
+    <section id="preguntas" data-puntero="Ábrela" aria-labelledby="preguntas-t" className="border-t border-linea">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-28">
         <Revelar>
           <p className="etiqueta text-naranja">Preguntas</p>

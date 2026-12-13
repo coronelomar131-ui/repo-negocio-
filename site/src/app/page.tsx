@@ -10,6 +10,7 @@ import { SobreMi } from "@/components/SobreMi";
 import { Preguntas } from "@/components/Preguntas";
 import { Cierre, Pie } from "@/components/Pie";
 import { SITIO } from "@/lib/sitio";
+import { Puntero } from "@/components/Puntero";
 
 // Datos estructurados para Google: negocio de servicios con su contacto
 const datos = {
@@ -42,6 +43,7 @@ export default function Inicio() {
         <Cierre />
       </main>
       <Pie />
+      <Puntero />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datos) }} />
     </>
   );
