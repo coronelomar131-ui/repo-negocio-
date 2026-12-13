@@ -46,6 +46,10 @@ export function Portada() {
               Ver trabajos entregados <ArrowDown className="size-4" aria-hidden="true" />
             </a>
           </motion.div>
+          <motion.p {...entra(3)} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-verde">
+            <span className="relative inline-flex size-2"><span className="latido absolute inset-0 rounded-full bg-verde" aria-hidden="true" /><span className="relative size-2 rounded-full bg-verde" aria-hidden="true" /></span>
+            Te armo una demo con tu negocio antes de cobrarte un peso
+          </motion.p>
           <motion.ul {...entra(4)} className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-fluid-sm text-tinta-2">
             {CAPACIDADES.map((c) => (
               <li key={c} className="inline-flex items-center gap-2"><span className="h-px w-4 bg-naranja" aria-hidden="true" />{c}</li>

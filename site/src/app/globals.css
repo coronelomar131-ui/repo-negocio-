@@ -223,3 +223,19 @@ body {
 .toque-texto { position: absolute; left: 0; top: -54px; transform: translateX(-50%); padding: 6px 10px; border-radius: 999px; background: var(--tinta); color: var(--hoja); font-size: 12px; font-weight: 600; white-space: nowrap; animation: etiqueta 900ms var(--ease-out) forwards; }
 @keyframes onda { from { opacity: 0.9; transform: scale(0.6); } to { opacity: 0; transform: scale(1.6); } }
 @keyframes etiqueta { 0% { opacity: 0; transform: translate(-50%, 6px); } 20% { opacity: 1; transform: translate(-50%, 0); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -4px); } }
+
+/* Punto verde de "demo gratis": late suave */
+.latido { animation: latido 1.8s var(--ease-out) infinite; }
+@keyframes latido { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .latido { animation: none; opacity: 0; } }
+
+/* Botón flotante de WhatsApp: entra 220 ms, sale más rápido */
+.flotante { opacity: 0; transform: translateY(12px) scale(0.95); pointer-events: none; transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), background-color 160ms ease; }
+.flotante[data-ver] { opacity: 1; transform: none; pointer-events: auto; transition-duration: 220ms, 220ms, 160ms; }
+.flotante[data-ver]:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) { .flotante { transform: none; } }
+
+/* Catálogo de piezas al cambiar de giro: entra suave (240 ms) */
+.aparece-catalogo { animation: catalogo 240ms var(--ease-out) both; }
+@keyframes catalogo { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .aparece-catalogo { animation: aparece 180ms ease both; } }

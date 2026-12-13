@@ -5,7 +5,7 @@ import { Giros } from "@/components/Giros";
 import { Trabajos } from "@/components/Trabajos";
 import { ArmaTuSistema } from "@/components/ArmaTuSistema";
 import { ComoTrabajo } from "@/components/ComoTrabajo";
-import { Pagar } from "@/components/Pagar";
+import { BotonFlotante } from "@/components/BotonFlotante";
 import { SobreMi } from "@/components/SobreMi";
 import { Preguntas } from "@/components/Preguntas";
 import { Cierre, Pie } from "@/components/Pie";
@@ -37,13 +37,13 @@ export default function Inicio() {
         <Trabajos />
         <ArmaTuSistema />
         <ComoTrabajo />
-        <Pagar />
         <SobreMi />
         <Preguntas />
         <Cierre />
       </main>
       <Pie />
       <Puntero />
+      <BotonFlotante />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datos) }} />
     </>
   );
