@@ -73,7 +73,7 @@ function Venta() {
   return (
     <div>
       <div className="flex items-baseline justify-between">
-        <p className="text-sm text-tinta-2">Cliente: <b className="text-tinta">Taller Mecánico Ruiz</b></p>
+        <p className="text-sm text-tinta-2">Cliente: <b className="text-tinta">Transportes Ortega</b></p>
         <p className="numeros text-xs text-tinta-3">Siguiente folio NE-{folio + 1}</p>
       </div>
       <ul className="mt-3 divide-y divide-linea rounded-2xl border border-linea">
@@ -148,10 +148,10 @@ function MercadoLibre() {
 }
 
 const CHARLA = [
-  { yo: true, t: "Vendí 2 balatas delanteras al Taller Ruiz, más IVA" },
-  { yo: false, t: "Listo. Nota NE-313 para Taller Mecánico Ruiz: 2 balatas delanteras, $1,700 más IVA = $1,972. Quedan 10 en inventario. ¿Te mando el PDF?" },
+  { yo: true, t: "Vendí 4 filtros de aceite a Transportes Ortega, más IVA" },
+  { yo: false, t: "Listo. Nota NE-313 para Transportes Ortega: 4 filtros de aceite, $660 más IVA = $765.60. Quedan 26 en inventario. ¿Te mando el PDF?" },
   { yo: true, t: "Sí, y ¿cuánto me debe ese cliente?" },
-  { yo: false, t: "Con esta nota, Taller Ruiz debe $4,812 en 3 notas. La más vieja tiene 12 días." },
+  { yo: false, t: "Con esta nota, Transportes Ortega debe $3,940 en 2 notas. La más vieja tiene 8 días." },
 ];
 function Asistente() {
   const [n, setN] = useState(0);
@@ -183,7 +183,7 @@ function Asistente() {
 }
 
 const DEUDORES = [
-  { c: "Taller Mecánico Ruiz", debe: 4812, dias: 12 },
+  { c: "Transportes Ortega", debe: 3940, dias: 8 },
   { c: "Grúas Hernández", debe: 9350, dias: 31 },
   { c: "Servicio Automotriz Luna", debe: 1640, dias: 4 },
 ];

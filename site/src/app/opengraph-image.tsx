@@ -22,8 +22,8 @@ export default function ImagenSocial() {
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <span style={{ fontSize: 76, fontWeight: 800, lineHeight: 1, color: "#1d1b18" }}>Tu negocio no es de catálogo.</span>
-          <span style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, color: "#d9531e" }}>Tu sistema tampoco.</span>
+          <span style={{ fontSize: 76, fontWeight: 800, lineHeight: 1, color: "#1d1b18" }}>Sistemas para negocios que ya</span>
+          <span style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, color: "#d9531e" }}>no caben en la libreta.</span>
           <span style={{ fontSize: 28, marginTop: 28, color: "#4a453f" }}>Sistemas a la medida: ventas, inventario, cocina, caja, Mercado Libre y WhatsApp.</span>
         </div>
       </div>
