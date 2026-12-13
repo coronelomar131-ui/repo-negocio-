@@ -191,3 +191,8 @@ body {
 .flotante[data-ver]:active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) { .flotante { transform: none; } }
 
+
+/* Catálogo de piezas al cambiar de giro: entra suave (240 ms) */
+.aparece-catalogo { animation: catalogo 240ms var(--ease-out) both; }
+@keyframes catalogo { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .aparece-catalogo { animation: aparece 180ms ease both; } }
