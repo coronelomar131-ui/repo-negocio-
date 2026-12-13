@@ -32,7 +32,7 @@ export function Portada() {
             <span className="inline-block size-2 rounded-full bg-naranja" aria-hidden="true" /> Taller de sistemas · Hecho en México
           </motion.p>
           <motion.h1 {...entra(1)} className="font-titulo mt-5 text-fluid-2xl font-extrabold leading-[0.92] text-balance">
-            Tu negocio no es de catálogo. <span className="text-naranja">Tu sistema tampoco.</span>
+            Sistemas para negocios que ya <span className="text-naranja">no caben en la libreta.</span>
           </motion.h1>
           <motion.p {...entra(2)} className="mt-6 max-w-[54ch] text-fluid-base leading-relaxed text-tinta-2">
             Hago programas a la medida para negocios con mostrador, almacén, cocina o reparto. Primero veo cómo trabajas hoy, con tu libreta y tus hojas de Excel. De ahí sale un sistema que tu equipo entiende desde el primer día.

@@ -12,14 +12,6 @@ export function SobreMi() {
             <p>Empecé por necesidad: el negocio de autopartes que conozco por dentro se estaba ahogando en notas, hojas de Excel y mensajes. Ningún programa de catálogo le quedaba, así que lo construí a la medida. Hoy ese sistema lleva ventas, inventario, Mercado Libre y cobranza, y el equipo lo usa todos los días.</p>
             <p>Así trabajo con cada cliente: entro a ver cómo se mueve tu negocio, te pregunto lo que nadie te pregunta y hago el sistema alrededor de eso. Si algo no se usa, sobra.</p>
           </div>
-          <dl className="mt-8 grid max-w-xl grid-cols-2 gap-4 sm:grid-cols-3">
-            {[["2", "sistemas hechos de punta a punta"], ["MX", "hecho en México, en español"], ["1 a 1", "tratas directo conmigo"]].map(([n, t]) => (
-              <div key={t} className="border-t-[1.5px] border-tinta pt-3">
-                <dt className="sr-only">{t}</dt>
-                <dd><span className="font-titulo-angosta block text-4xl font-bold">{n}</span><span className="mt-1 block text-sm text-tinta-2">{t}</span></dd>
-              </div>
-            ))}
-          </dl>
         </Revelar>
       </div>
     </section>

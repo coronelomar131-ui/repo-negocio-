@@ -28,7 +28,7 @@ export function Trabajos() {
     <section id="trabajos" aria-labelledby="trabajos-t" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
       <Revelar className="max-w-3xl">
         <p className="etiqueta text-naranja">Trabajos entregados</p>
-        <h2 id="trabajos-t" className="font-titulo mt-3 text-fluid-xl font-bold leading-[1.02] text-balance">No te enseño plantillas. Te enseño sistemas que hice de punta a punta.</h2>
+        <h2 id="trabajos-t" className="font-titulo mt-3 text-fluid-xl font-bold leading-[1.02] text-balance">Dos sistemas que hice de punta a punta.</h2>
         <p className="mt-5 text-fluid-base leading-relaxed text-tinta-2">Tócalos: son versiones de prueba que funcionan aquí mismo.</p>
       </Revelar>
       <div className="mt-16 space-y-24 lg:space-y-32">
