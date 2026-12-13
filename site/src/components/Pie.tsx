@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { Marca } from "./Marca";
 import { Revelar } from "./Revelar";
@@ -30,13 +31,13 @@ export function Pie() {
           <p className="mt-4 max-w-xs text-sm leading-relaxed">Sistemas a la medida para negocios mexicanos. {SITIO.zona}.</p>
         </div>
         <nav aria-label="Pie de página" className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm">
-          <a href="/#trabajos" className="subraya-hover hover:text-hoja">Trabajos</a>
-          <a href="/#arma" className="subraya-hover hover:text-hoja">Arma tu sistema</a>
-          <a href="/#como-trabajo" className="subraya-hover hover:text-hoja">Cómo trabajo</a>
-          <a href="/pagar" className="subraya-hover hover:text-hoja">Pagar</a>
+          <Link href="/#trabajos" className="subraya-hover hover:text-hoja">Trabajos</Link>
+          <Link href="/#arma" className="subraya-hover hover:text-hoja">Arma tu sistema</Link>
+          <Link href="/#como-trabajo" className="subraya-hover hover:text-hoja">Cómo trabajo</Link>
+          <Link href="/pagar" className="subraya-hover hover:text-hoja">Pagar</Link>
           <a href={ligaWhatsApp("Hola Omar.")} target="_blank" rel="noopener" className="subraya-hover hover:text-hoja">WhatsApp {SITIO.whatsappVisible}</a>
           <a href={`mailto:${SITIO.correo}`} className="subraya-hover hover:text-hoja">{SITIO.correo}</a>
-          <a href="/aviso-de-privacidad" className="subraya-hover hover:text-hoja">Aviso de privacidad</a>
+          <Link href="/aviso-de-privacidad" className="subraya-hover hover:text-hoja">Aviso de privacidad</Link>
         </nav>
       </div>
       <div className="border-t border-[oklch(1_0_0/0.1)]">
