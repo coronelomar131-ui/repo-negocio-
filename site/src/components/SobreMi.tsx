@@ -1,20 +1,11 @@
 import { Revelar } from "./Revelar";
-import { SITIO } from "@/lib/sitio";
 
-/** Quién está detrás del taller. Omar puede cambiar este texto y poner su foto. */
+/** Quién está detrás del taller. Cuando Omar mande su foto, va en una columna a la izquierda. */
 export function SobreMi() {
   return (
     <section aria-labelledby="sobre-t" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
-      <div className="grid items-center gap-10 lg:grid-cols-[320px_1fr] lg:gap-16">
+      <div className="max-w-3xl">
         <Revelar>
-          {/* Lugar para la foto de Omar: mientras, un monograma */}
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[320px] rotate-[-1.5deg] overflow-hidden rounded-[22px] bg-acero shadow-[0_30px_60px_-30px_oklch(0.225_0.008_70/0.5)]">
-            <div className="tapete absolute inset-0 opacity-40" aria-hidden="true" />
-            <span className="font-titulo absolute inset-0 grid place-items-center text-[9rem] font-extrabold leading-none text-hoja/90" aria-hidden="true">O</span>
-            <span className="etiqueta absolute bottom-4 left-4 rounded-md bg-hoja px-2.5 py-1.5 text-tinta">Omar · {SITIO.marca}</span>
-          </div>
-        </Revelar>
-        <Revelar retraso={120}>
           <p className="etiqueta text-naranja">Quién hace los sistemas</p>
           <h2 id="sobre-t" className="font-titulo mt-3 text-fluid-xl font-bold leading-[1.02] text-balance">Soy Omar. Hago sistemas para negocios como el tuyo.</h2>
           <div className="mt-6 max-w-[60ch] space-y-4 text-fluid-base leading-relaxed text-tinta-2">

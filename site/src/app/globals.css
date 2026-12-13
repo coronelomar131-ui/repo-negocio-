@@ -157,3 +157,15 @@ body {
   @starting-style { .entra-suave, .baja-suave { transform: none; } }
   .punto { animation: none; opacity: 0.6; }
 }
+
+/* Tachado que se dibuja al aparecer ("Antes"): marketing, una vez, escalonado 120 ms */
+.tachado { position: relative; }
+.tachado::after { content: ""; position: absolute; left: -2px; right: -2px; top: 54%; height: 2.5px; border-radius: 2px; background: var(--naranja); transform: scaleX(0); transform-origin: left center; transition: transform 520ms var(--ease-out); transition-delay: calc(350ms + var(--i, 0) * 120ms); }
+.revelar[data-visible] .tachado::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .tachado::after { transform: scaleX(1); transition: none; } }
+
+/* Franja de giros: se desliza sola, sin fin. Decorativa; con movimiento reducido se queda quieta */
+.franja { display: flex; width: max-content; animation: franja 38s linear infinite; }
+@keyframes franja { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (hover: hover) and (pointer: fine) { .franja-caja:hover .franja { animation-play-state: paused; } }
+@media (prefers-reduced-motion: reduce) { .franja { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .franja [data-copia] { display: none; } }
