@@ -2,6 +2,7 @@ import { Navegacion } from "@/components/Navegacion";
 import { Portada } from "@/components/Portada";
 import { Antes } from "@/components/Antes";
 import { Giros } from "@/components/Giros";
+import { Precios } from "@/components/Precios";
 import { Ejemplos } from "@/components/Ejemplos";
 import { Trabajos } from "@/components/Trabajos";
 import { ArmaTuSistema } from "@/components/ArmaTuSistema";
@@ -39,6 +40,7 @@ export default function Inicio() {
         <Trabajos />
         <ArmaTuSistema />
         <ComoTrabajo />
+        <Precios />
         <SobreMi />
         <Preguntas />
         <Cierre />

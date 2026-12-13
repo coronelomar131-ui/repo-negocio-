@@ -9,6 +9,7 @@ const LIGAS = [
   { href: "#trabajos", texto: "Trabajos" },
   { href: "#arma", texto: "Arma tu sistema" },
   { href: "#como-trabajo", texto: "Cómo trabajo" },
+  { href: "#precios", texto: "Precios" },
   { href: "#preguntas", texto: "Preguntas" },
 ];
 const HOLA = "Hola Omar, vi tu página de Taller Digital y quiero platicarte de mi negocio.";

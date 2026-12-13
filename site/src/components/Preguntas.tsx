@@ -5,7 +5,7 @@ import { Revelar } from "./Revelar";
 
 const PREGUNTAS = [
   { p: "¿Tengo que pagar para ver una demo?", r: "No. Antes de cotizarte te enseño una demo armada con el giro de tu negocio para que veas cómo quedaría. Si no te convence, no pagas nada." },
-  { p: "¿Cuánto cuesta un sistema?", r: "Depende de cuántas partes lleve y de con qué se conecte. Por eso primero platicamos y te doy una cotización por escrito, sin costo. Se paga por partes: un anticipo para empezar y el resto conforme ves avances." },
+  { p: "¿Cuánto cuesta un sistema?", r: "Un sistema sencillo empieza en $6,000 y uno completo para tu negocio en $15,000; el soporte, desde $600 al mes. El precio final depende de cuántas partes lleve y de con qué se conecte, y te lo doy por escrito sin costo. Se paga 50% para empezar y 50% al entregar." },
   { p: "¿Cuánto tarda?", r: "Lo sabrás en la cotización, porque cambia mucho de un negocio a otro. Lo que sí es igual: cada semana ves avances y los pruebas con tu equipo, no esperas meses a ciegas." },
   { p: "¿Funciona en el celular?", r: "Sí. Se usa desde el navegador del celular, la tableta o la compu, sin instalar nada. Todo tu equipo ve lo mismo al mismo tiempo." },
   { p: "¿Qué pasa si se va el internet?", r: "Se puede hacer que el sistema siga trabajando sin señal y mande todo cuando regrese, como en Comandero. Si tu negocio lo necesita, lo incluimos." },
