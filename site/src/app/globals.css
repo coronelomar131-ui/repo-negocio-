@@ -157,3 +157,37 @@ body {
   @starting-style { .entra-suave, .baja-suave { transform: none; } }
   .punto { animation: none; opacity: 0.6; }
 }
+
+/* ===== Más vida (dic 2026) ===== */
+/* Cinta de giros: corre sola, se detiene al pasar el mouse; quieta con movimiento reducido */
+.cinta { animation: cinta 38s linear infinite; }
+@media (hover: hover) and (pointer: fine) { .cinta:hover { animation-play-state: paused; } }
+@keyframes cinta { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .cinta { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .cinta .cinta-fila[aria-hidden] { display: none; }
+  .cinta .cinta-fila { flex-wrap: wrap; justify-content: center; row-gap: 0.75rem; }
+}
+
+/* Tachado de "Así empieza casi siempre": la raya naranja se dibuja al aparecer */
+.tacha { position: relative; display: inline-block; }
+.tacha::after { content: ""; position: absolute; left: -2px; right: -2px; top: 54%; height: 2.5px; border-radius: 2px; background: var(--naranja); transform: scaleX(0); transform-origin: left center; transition: transform 520ms var(--ease-out); transition-delay: calc(350ms + var(--i, 0) * 110ms); }
+.revelar[data-visible] .tacha::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .tacha::after { transform: none; transition: none; } }
+
+/* Pasos de "Cómo trabajo": la línea de arriba se traza de izquierda a derecha */
+.paso::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: var(--tinta); transform: scaleX(0); transform-origin: left center; transition: transform 700ms var(--ease-out); transition-delay: inherit; }
+.paso[data-visible]::before { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .paso::before { transform: none; transition: none; } }
+
+/* Punto verde de "demo gratis": late suave */
+.latido { animation: latido 1.8s var(--ease-out) infinite; }
+@keyframes latido { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .latido { animation: none; opacity: 0; } }
+
+/* Botón flotante de WhatsApp: entra 220 ms, sale más rápido */
+.flotante { opacity: 0; transform: translateY(12px) scale(0.95); pointer-events: none; transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), background-color 160ms ease; }
+.flotante[data-ver] { opacity: 1; transform: none; pointer-events: auto; transition-duration: 220ms, 220ms, 160ms; }
+.flotante[data-ver]:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) { .flotante { transform: none; } }
+

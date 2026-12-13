@@ -9,10 +9,10 @@ const GRUPOS = [
   { nombre: "Vender", piezas: ["Ventas y notas con folio", "Cotizaciones", "Clientes y crédito", "Punto de venta de mostrador"] },
   { nombre: "Operar", piezas: ["Inventario", "Compras y proveedores", "Envíos y guías", "Pedidos y comandas", "Agenda y citas"] },
   { nombre: "Cobrar", piezas: ["Cobranza", "Caja y corte del día", "Pagos en línea", "Seguimiento de facturas"] },
-  { nombre: "Conectar", piezas: ["Mercado Libre", "WhatsApp con asistente", "Reportes por WhatsApp", "Tienda en línea"] },
+  { nombre: "Conectar", piezas: ["Página web", "Mercado Libre", "WhatsApp con asistente", "Reportes por WhatsApp", "Tienda en línea"] },
   { nombre: "Equipo", piezas: ["Roles y permisos", "Acceso con PIN", "Funciona sin internet", "Comisiones de vendedores"] },
 ];
-const GIROS = ["Refaccionaria", "Restaurante o fonda", "Tienda o abarrotes", "Taller o servicio", "Distribuidora", "Otro"];
+const GIROS = ["Refaccionaria", "Cafetería", "Restaurante o fonda", "Barbería o estética", "Tienda o abarrotes", "Taller o servicio", "Distribuidora", "Otro"];
 
 export function ArmaTuSistema() {
   const [giro, setGiro] = useState<string | null>(null);

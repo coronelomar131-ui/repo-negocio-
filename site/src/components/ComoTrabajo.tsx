@@ -18,7 +18,7 @@ export function ComoTrabajo() {
       </Revelar>
       <ol className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {PASOS.map((p, i) => (
-          <Revelar key={p.t} como="li" retraso={Math.min(i, 5) * 60} className="relative border-t-[1.5px] border-tinta pt-5">
+          <Revelar key={p.t} como="li" retraso={Math.min(i, 5) * 60} className="paso relative pt-5">
             <span className="font-titulo-angosta numeros text-5xl font-bold leading-none text-naranja">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="font-titulo mt-4 text-xl font-bold">{p.t}</h3>
             <p className="mt-2 max-w-[38ch] leading-relaxed text-tinta-2">{p.d}</p>

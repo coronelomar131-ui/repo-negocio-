@@ -11,6 +11,7 @@ const TAREAS = [
   "Asistente que registra por WhatsApp",
   "Cobranza y corte del día",
 ];
+const TITULO: [string, boolean][] = "Tu negocio no es de catálogo.".split(" ").map((p) => [p, false] as [string, boolean]).concat("Tu sistema tampoco.".split(" ").map((p) => [p, true] as [string, boolean]));
 const CAPACIDADES = ["Se conecta con Mercado Libre", "Asistente por WhatsApp", "Funciona sin internet", "Tickets y comandas impresas"];
 
 export function Portada() {
@@ -31,13 +32,22 @@ export function Portada() {
           <motion.p {...entra(0)} className="etiqueta inline-flex items-center gap-2 text-acero">
             <span className="inline-block size-2 rounded-full bg-naranja" aria-hidden="true" /> Taller de sistemas · Hecho en México
           </motion.p>
-          <motion.h1 {...entra(1)} className="font-titulo mt-5 text-fluid-2xl font-extrabold leading-[0.92] text-balance">
-            Tu negocio no es de catálogo. <span className="text-naranja">Tu sistema tampoco.</span>
-          </motion.h1>
-          <motion.p {...entra(2)} className="mt-6 max-w-[54ch] text-fluid-base leading-relaxed text-tinta-2">
+          <h1 className="font-titulo mt-5 text-fluid-2xl font-extrabold leading-[0.95] text-balance">
+            {TITULO.map(([palabra, naranja], i) => (
+              <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                <motion.span className={`inline-block ${naranja ? "text-naranja" : ""}`}
+                  initial={{ opacity: poco ? 0 : 1, transform: poco ? "none" : "translateY(105%)" }}
+                  animate={{ opacity: 1, transform: "translateY(0%)" }}
+                  transition={{ duration: poco ? 0.3 : 0.75, ease: SALE, delay: 0.12 + i * 0.055 }}>
+                  {palabra}
+                </motion.span>{" "}
+              </span>
+            ))}
+          </h1>
+          <motion.p {...entra(4)} className="mt-6 max-w-[54ch] text-fluid-base leading-relaxed text-tinta-2">
             Hago programas a la medida para negocios con mostrador, almacén, cocina o reparto. Primero veo cómo trabajas hoy, con tu libreta y tus hojas de Excel. De ahí sale un sistema que tu equipo entiende desde el primer día.
           </motion.p>
-          <motion.div {...entra(3)} className="mt-9 flex flex-wrap gap-3">
+          <motion.div {...entra(5)} className="mt-9 flex flex-wrap gap-3">
             <a href={ligaWhatsApp("Hola Omar, quiero un sistema para mi negocio. Te cuento: ")} target="_blank" rel="noopener"
               className="boton inline-flex h-14 items-center gap-2.5 rounded-full bg-naranja px-7 text-base font-semibold text-hoja shadow-[0_10px_24px_-10px_var(--naranja)] hover:bg-naranja-2">
               <MessageCircle className="size-5" aria-hidden="true" /> Cuéntame de tu negocio
@@ -46,7 +56,11 @@ export function Portada() {
               Ver trabajos entregados <ArrowDown className="size-4" aria-hidden="true" />
             </a>
           </motion.div>
-          <motion.ul {...entra(4)} className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-fluid-sm text-tinta-2">
+          <motion.p {...entra(6)} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-verde">
+            <span className="relative inline-flex size-2"><span className="latido absolute inset-0 rounded-full bg-verde" aria-hidden="true" /><span className="relative size-2 rounded-full bg-verde" aria-hidden="true" /></span>
+            Te armo una demo con tu negocio antes de cobrarte un peso
+          </motion.p>
+          <motion.ul {...entra(7)} className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-fluid-sm text-tinta-2">
             {CAPACIDADES.map((c) => (
               <li key={c} className="inline-flex items-center gap-2"><span className="h-px w-4 bg-naranja" aria-hidden="true" />{c}</li>
             ))}

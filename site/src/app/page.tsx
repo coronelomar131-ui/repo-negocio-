@@ -4,7 +4,8 @@ import { Antes } from "@/components/Antes";
 import { Trabajos } from "@/components/Trabajos";
 import { ArmaTuSistema } from "@/components/ArmaTuSistema";
 import { ComoTrabajo } from "@/components/ComoTrabajo";
-import { Pagar } from "@/components/Pagar";
+import { Giros } from "@/components/Giros";
+import { BotonFlotante } from "@/components/BotonFlotante";
 import { SobreMi } from "@/components/SobreMi";
 import { Preguntas } from "@/components/Preguntas";
 import { Cierre, Pie } from "@/components/Pie";
@@ -30,16 +31,17 @@ export default function Inicio() {
       <Navegacion />
       <main id="contenido">
         <Portada />
+        <Giros />
         <Antes />
         <Trabajos />
         <ArmaTuSistema />
         <ComoTrabajo />
-        <Pagar />
         <SobreMi />
         <Preguntas />
         <Cierre />
       </main>
       <Pie />
+      <BotonFlotante />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datos) }} />
     </>
   );

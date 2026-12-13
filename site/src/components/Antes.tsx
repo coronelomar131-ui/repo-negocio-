@@ -26,7 +26,7 @@ export function Antes() {
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {ANTES.map((a, i) => (
               <li key={a.t} className="rounded-2xl border border-linea bg-hoja/70 p-4" style={{ transform: `rotate(${[-1.2, 0.8, 0.6, -0.9][i]}deg)` }}>
-                <p className="font-titulo-angosta text-lg font-bold text-tinta-2 line-through decoration-naranja decoration-2">{a.t}</p>
+                <p className="font-titulo-angosta text-lg font-bold text-tinta-2"><span className="tacha" style={{ ["--i" as string]: i }}>{a.t}</span></p>
                 <p className="mt-1 text-sm leading-snug text-tinta-3">{a.d}</p>
               </li>
             ))}
