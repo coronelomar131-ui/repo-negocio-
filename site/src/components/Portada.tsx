@@ -19,7 +19,7 @@ export function Portada() {
   const entra = (i: number) => ({
     initial: { opacity: 0, transform: poco ? "none" : "translateY(18px)" },
     animate: { opacity: 1, transform: "translateY(0px)" },
-    transition: { duration: poco ? 0.3 : 0.7, ease: SALE, delay: 0.08 + i * 0.07 },
+    transition: { duration: poco ? 0.3 : 0.7, ease: SALE, delay: 0.08 + i * 0.11 },
   });
 
   return (

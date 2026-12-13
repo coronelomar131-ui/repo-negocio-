@@ -104,10 +104,20 @@ body {
 }
 
 /* Entrada al hacer scroll (marketing: 600 ms permitido) */
-.revelar { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out); }
-.revelar[data-visible] { opacity: 1; transform: none; }
+/* Por fases: cada pieza del bloque entra una tras otra (90 ms entre cada una), no todo de golpe */
+.revelar > * { opacity: 0; transform: translateY(14px); transition: opacity 560ms var(--ease-out), transform 650ms var(--ease-out); }
+.revelar[data-visible] > * { opacity: 1; transform: none; transition-delay: var(--base, 0ms); }
+.revelar[data-visible] > :nth-child(2) { transition-delay: calc(var(--base, 0ms) + 90ms); }
+.revelar[data-visible] > :nth-child(3) { transition-delay: calc(var(--base, 0ms) + 180ms); }
+.revelar[data-visible] > :nth-child(4) { transition-delay: calc(var(--base, 0ms) + 270ms); }
+.revelar[data-visible] > :nth-child(5) { transition-delay: calc(var(--base, 0ms) + 360ms); }
+.revelar[data-visible] > :nth-child(n+6) { transition-delay: calc(var(--base, 0ms) + 450ms); }
+/* Listas dentro de un bloque: también por fases */
+.fases > * { opacity: 0; transform: translateY(10px); transition: opacity 500ms var(--ease-out), transform 600ms var(--ease-out); }
+.revelar[data-visible] .fases > * { opacity: 1; transform: var(--giro, none); transition-delay: calc(320ms + var(--i, 0) * 80ms); }
 @media (prefers-reduced-motion: reduce) {
-  .revelar { transform: none; transition: opacity 400ms ease; }
+  .revelar > *, .fases > * { transform: none; transition: opacity 400ms ease; }
+  .revelar[data-visible] .fases > * { transform: var(--giro, none); }
 }
 
 /* Cajón del menú en celular (receta Drawer: 450 ms entrada, salida más corta) */
@@ -160,7 +170,7 @@ body {
 
 /* Tachado que se dibuja al aparecer ("Antes"): marketing, una vez, escalonado 120 ms */
 .tachado { position: relative; }
-.tachado::after { content: ""; position: absolute; left: -2px; right: -2px; top: 54%; height: 2.5px; border-radius: 2px; background: var(--naranja); transform: scaleX(0); transform-origin: left center; transition: transform 520ms var(--ease-out); transition-delay: calc(350ms + var(--i, 0) * 120ms); }
+.tachado::after { content: ""; position: absolute; left: -2px; right: -2px; top: 54%; height: 2.5px; border-radius: 2px; background: var(--naranja); transform: scaleX(0); transform-origin: left center; transition: transform 520ms var(--ease-out); transition-delay: calc(750ms + var(--i, 0) * 120ms); }
 .revelar[data-visible] .tachado::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) { .tachado::after { transform: scaleX(1); transition: none; } }
 
@@ -169,3 +179,24 @@ body {
 @keyframes franja { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (hover: hover) and (pointer: fine) { .franja-caja:hover .franja { animation-play-state: paused; } }
 @media (prefers-reduced-motion: reduce) { .franja { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .franja [data-copia] { display: none; } }
+
+/* Vidrio líquido: solo en la barra flotante y el menú del celular, no en todo */
+.vidrio, .barra[data-vidrio] {
+  background: color-mix(in oklch, var(--hoja) 58%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.7);
+  backdrop-filter: blur(16px) saturate(1.7);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.75),
+    inset 0 -1px 0 oklch(1 0 0 / 0.2),
+    inset 0 0 0 1px oklch(1 0 0 / 0.35),
+    0 10px 30px -14px oklch(0.225 0.008 70 / 0.35);
+}
+.vidrio::before, .barra[data-vidrio]::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(160deg, oklch(1 0 0 / 0.45), transparent 38%, transparent 70%, oklch(1 0 0 / 0.12));
+}
+.vidrio-fuerte { background: color-mix(in oklch, var(--hoja) 78%, transparent); }
+.barra { position: relative; transition: background-color 240ms var(--ease-out), box-shadow 240ms var(--ease-out); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vidrio, .barra[data-vidrio] { background: var(--hoja); }
+}

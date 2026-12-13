@@ -25,8 +25,9 @@ export function Navegacion() {
   }, []);
 
   return (
-    <header className={`sticky top-0 z-40 border-b transition-[background-color,border-color] duration-200 ${bajo ? "border-linea bg-papel/92 backdrop-blur-md" : "border-transparent bg-transparent"}`}>
-      <nav aria-label="Principal" className="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-40 px-2 pt-2 sm:px-4">
+      {/* Al bajar, la barra se vuelve una cápsula de vidrio flotante */}
+      <nav aria-label="Principal" data-vidrio={bajo || undefined} className="barra mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full px-3 sm:px-5">
         <a href="#inicio" aria-label="Taller Digital by Omar, inicio"><Marca /></a>
         <ul className="hidden items-center gap-7 lg:flex">
           {LIGAS.map((l) => <li key={l.href}><a href={l.href} className="subraya-hover text-fluid-sm font-medium text-tinta-2 hover:text-tinta">{l.texto}</a></li>)}
@@ -41,7 +42,7 @@ export function Navegacion() {
             </Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Overlay className="cortina fixed inset-0 z-50 bg-tinta/40" />
-              <Dialog.Content className="cajon fixed inset-x-0 bottom-0 z-50 rounded-t-3xl bg-hoja px-6 pb-[calc(env(safe-area-inset-bottom)+24px)] pt-4 shadow-2xl" aria-describedby={undefined}>
+              <Dialog.Content className="cajon vidrio vidrio-fuerte fixed inset-x-0 bottom-0 z-50 rounded-t-3xl px-6 pb-[calc(env(safe-area-inset-bottom)+24px)] pt-4 shadow-2xl" aria-describedby={undefined}>
                 <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-papel-3" aria-hidden="true" />
                 <div className="flex items-center justify-between">
                   <Dialog.Title asChild><span><Marca /></span></Dialog.Title>

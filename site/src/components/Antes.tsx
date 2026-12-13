@@ -24,9 +24,9 @@ export function Antes() {
           <p className="mt-5 max-w-[52ch] text-fluid-base leading-relaxed text-tinta-2">
             No necesitas un programa enorme lleno de botones que nadie usa. Necesitas que lo que ya hacen tú y tu equipo quede ordenado en un solo lugar, en el celular y en la compu.
           </p>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+          <ul className="fases mt-8 grid gap-3 sm:grid-cols-2">
             {ANTES.map((a, i) => (
-              <li key={a.t} className="rounded-2xl border border-linea bg-hoja/70 p-4" style={{ transform: `rotate(${[-1.2, 0.8, 0.6, -0.9][i]}deg)` }}>
+              <li key={a.t} className="rounded-2xl border border-linea bg-hoja/70 p-4" style={{ "--giro": `rotate(${[-1.2, 0.8, 0.6, -0.9][i]}deg)`, "--i": i } as React.CSSProperties}>
                 <p className="font-titulo-angosta text-lg font-bold text-tinta-2"><span className="tachado" style={{ "--i": i } as React.CSSProperties}>{a.t}</span></p>
                 <p className="mt-1 text-sm leading-snug text-tinta-3">{a.d}</p>
               </li>
@@ -37,9 +37,9 @@ export function Antes() {
           <div className="rounded-[28px] bg-tinta p-7 text-hoja sm:p-9">
             <p className="etiqueta text-naranja">Después</p>
             <p className="font-titulo mt-3 text-fluid-lg font-bold leading-tight">Un sistema hecho para cómo trabajas tú.</p>
-            <ul className="mt-6 space-y-4">
-              {DESPUES.map((d) => (
-                <li key={d} className="flex gap-3 text-fluid-base leading-snug text-papel-2">
+            <ul className="fases mt-6 space-y-4">
+              {DESPUES.map((d, i) => (
+                <li key={d} style={{ "--i": i } as React.CSSProperties} className="flex gap-3 text-fluid-base leading-snug text-papel-2">
                   <svg viewBox="0 0 20 20" className="mt-1 size-4 shrink-0" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="var(--naranja)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   {d}
                 </li>

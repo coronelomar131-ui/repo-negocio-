@@ -1,9 +1,9 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode, type ElementType } from "react";
+import { useEffect, useRef, useState, type ReactNode, type ElementType, type CSSProperties } from "react";
 
 /**
  * Entrada al hacer scroll (receta "Scroll reveal" del skill animate): solo en superficies de
- * marketing, una sola vez, sube 16 px con opacidad. Con movimiento reducido solo aparece.
+ * marketing, una sola vez. Cada pieza de adentro entra por fases (ver .revelar en globals.css).
  */
 export function Revelar({ children, como: Como = "div", retraso = 0, className = "" }: { children: ReactNode; como?: ElementType; retraso?: number; className?: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -16,7 +16,7 @@ export function Revelar({ children, como: Como = "div", retraso = 0, className =
     return () => io.disconnect();
   }, []);
   return (
-    <Como ref={ref} data-visible={visible || undefined} className={`revelar ${className}`} style={{ transitionDelay: `${retraso}ms` }}>
+    <Como ref={ref} data-visible={visible || undefined} className={`revelar ${className}`} style={{ "--base": `${retraso}ms` } as CSSProperties}>
       {children}
     </Como>
   );
