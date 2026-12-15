@@ -239,3 +239,17 @@ body {
 .aparece-catalogo { animation: catalogo 240ms var(--ease-out) both; }
 @keyframes catalogo { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .aparece-catalogo { animation: aparece 180ms ease both; } }
+
+/* Demos por giro (/demo/[giro]) */
+.demo-aviso { opacity: 0; transform: translateY(12px) scale(0.97); transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+.demo-aviso[data-visible] { opacity: 1; transform: translateY(0) scale(1); transition-duration: 280ms; }
+.demo-entra { animation: demo-entra 360ms var(--ease-out) both; }
+@keyframes demo-entra { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+.demo-fases { animation: demo-fase 640ms var(--ease-out) var(--d, 0ms) both; }
+@keyframes demo-fase { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) {
+  .demo-aviso, .demo-aviso[data-visible] { transform: none; }
+  .demo-entra { animation-name: demo-suave; }
+  .demo-fases { animation-name: demo-suave; }
+  @keyframes demo-suave { from { opacity: 0; } }
+}
