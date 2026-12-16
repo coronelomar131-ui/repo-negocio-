@@ -307,3 +307,91 @@ export function Optica({ negocio, avisar }: Props) {
     </div>
   );
 }
+
+/* ---------- cerrajería: servicios a domicilio + mostrador ---------- */
+
+const ETAPAS_SERVICIO = ["Recibido", "En camino", "Terminado"] as const;
+type Servicio = { id: number; cliente: string; trabajo: string; colonia: string; total: number; urgente?: boolean; etapa: number; tecnico?: string };
+const TECNICOS = ["Juan", "Pedro"];
+
+const MOSTRADOR: Config = {
+  ventasHoy: 2860, abono: 200, proveedor: "Proveedor de chapas",
+  productos: [
+    { id: "a", nombre: "Duplicado de llave sencilla", detalle: "Llave de puerta", precio: 35, stock: 40, minimo: 10 },
+    { id: "b", nombre: "Duplicado de llave de auto", detalle: "Sin chip", precio: 120, stock: 12, minimo: 4 },
+    { id: "c", nombre: "Chapa de sobreponer", detalle: "Con 3 llaves", precio: 480, stock: 3, minimo: 2 },
+    { id: "d", nombre: "Candado de alta seguridad", detalle: "60 mm", precio: 390, stock: 5, minimo: 2 },
+  ],
+  apartados: [
+    { id: 1, cliente: "Edificio Álamos 12", pieza: "Cambio de 8 chapas", total: 4800, abonado: 2400 },
+    { id: 2, cliente: "Sra. Gómez", pieza: "Chapa de seguridad multipunto", total: 2900, abonado: 1000 },
+  ],
+};
+
+function Domicilio({ negocio, avisar }: Props) {
+  const [servicios, setServicios] = useState<Servicio[]>([
+    { id: 1, cliente: "Andrea M.", trabajo: "Apertura de puerta (se quedó afuera)", colonia: "Narvarte", total: 450, urgente: true, etapa: 0 },
+    { id: 2, cliente: "Carlos R.", trabajo: "Cambio de chapa principal", colonia: "Del Valle", total: 850, etapa: 1, tecnico: "Juan" },
+    { id: 3, cliente: "Oficinas Insurgentes", trabajo: "Apertura de caja fuerte", colonia: "Nápoles", total: 1800, etapa: 0 },
+  ]);
+  const [chat, setChat] = useState<{ quien: string; texto: string } | null>(null);
+  const cobrado = servicios.filter((s) => s.etapa === 2).reduce((t, s) => t + s.total, 0);
+
+  const avanzar = (s: Servicio) => {
+    const etapa = Math.min(s.etapa + 1, 2);
+    const tecnico = s.tecnico ?? TECNICOS[s.id % TECNICOS.length];
+    setServicios((ss) => ss.map((x) => (x.id === s.id ? { ...x, etapa, tecnico } : x)));
+    setChat({
+      quien: s.cliente,
+      texto: etapa === 1
+        ? `Hola ${s.cliente}, de ${negocio}. ${tecnico} ya va en camino a ${s.colonia}, llega en unos 20 minutos. El servicio queda en ${pesos(s.total)}.`
+        : `Gracias ${s.cliente}. Quedó listo tu servicio de ${negocio}: ${s.trabajo.toLowerCase()}, ${pesos(s.total)}. Cualquier cosa con tus chapas, aquí estamos.`,
+    });
+    avisar(etapa === 1 ? `${tecnico} va en camino con ${s.cliente}` : `Servicio terminado · ${pesos(s.total)}`);
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-3">
+        <Tarjeta><p className="etiqueta text-[0.6rem] text-tinta-3">Servicios pendientes</p><p className="numeros font-titulo mt-1 text-2xl font-bold">{servicios.filter((s) => s.etapa < 2).length}</p></Tarjeta>
+        <Tarjeta><p className="etiqueta text-[0.6rem] text-tinta-3">Cobrado a domicilio</p><p className="numeros font-titulo mt-1 text-2xl font-bold text-verde">{pesos(cobrado)}</p></Tarjeta>
+      </div>
+      {servicios.map((s) => (
+        <Tarjeta key={s.id}>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="etiqueta text-[0.6rem] text-tinta-3">{s.colonia}{s.tecnico ? ` · ${s.tecnico}` : ""}</p>
+              <p className="font-titulo mt-1 text-lg font-bold">{s.cliente}</p>
+              <p className="text-sm text-tinta-2">{s.trabajo}</p>
+            </div>
+            <div className="flex flex-col items-end gap-1"><span className="numeros text-sm font-semibold">{pesos(s.total)}</span>{s.urgente && s.etapa < 2 && <Chip tono="naranja">Urgente</Chip>}</div>
+          </div>
+          <ol className="mt-4 grid grid-cols-3 gap-1" aria-label="Avance">
+            {ETAPAS_SERVICIO.map((e, i) => (
+              <li key={e}>
+                <span className={`block h-1.5 rounded-full transition-colors duration-300 ${i <= s.etapa ? (s.etapa === 2 ? "bg-verde" : "bg-naranja") : "bg-papel-2"}`} />
+                <span className={`mt-1.5 block text-[0.68rem] leading-tight ${i === s.etapa ? "font-semibold text-tinta" : "text-tinta-3"}`}>{e}</span>
+              </li>
+            ))}
+          </ol>
+          {s.etapa < 2 && (
+            <button onClick={() => avanzar(s)} className="boton mt-4 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-tinta px-4 text-sm font-semibold text-hoja">
+              <Send className="size-4" aria-hidden="true" /> {s.etapa === 0 ? "Mandar técnico y avisar" : "Marcar terminado"}
+            </button>
+          )}
+        </Tarjeta>
+      ))}
+      {chat && <Burbuja quien={chat.quien}>{chat.texto}</Burbuja>}
+    </div>
+  );
+}
+
+export function Cerrajeria(p: Props) {
+  const [vista, setVista] = useState<"domicilio" | "mostrador">("domicilio");
+  return (
+    <div className="space-y-4">
+      <Pestanas valor={vista} cambiar={setVista} opciones={[{ id: "domicilio", texto: "Servicios a domicilio" }, { id: "mostrador", texto: "Mostrador" }]} />
+      {vista === "domicilio" ? <Domicilio {...p} /> : <Tienda {...p} config={MOSTRADOR} />}
+    </div>
+  );
+}

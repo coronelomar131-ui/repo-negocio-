@@ -7,7 +7,7 @@ import { Marca } from "@/components/Marca";
 import { SITIO, ligaWhatsApp } from "@/lib/sitio";
 import { GIROS, type Giro } from "@/lib/giros";
 import { Aviso, Burbuja, Chip, Pestanas, Tarjeta, pesos, useAviso } from "@/components/DemoPiezas";
-import { Joyeria, Optica, Perfumeria, Ropa, TiendaMexicana } from "@/components/DemoTiendas";
+import { Cerrajeria, Joyeria, Optica, Perfumeria, Ropa, TiendaMexicana } from "@/components/DemoTiendas";
 
 
 /* ---------- barbería ---------- */
@@ -325,7 +325,7 @@ export function DemoGiro({ giro, negocio }: { giro: Giro; negocio: string | null
   const info = GIROS[giro];
   const nombre = negocio ?? `Tu ${info.nombre.toLowerCase()}`;
   const { aviso, mostrar } = useAviso();
-  const Demo = { barberia: Barberia, unas: Unas, gym: Gym, taller: Taller, optica: Optica, ropa: Ropa, perfumeria: Perfumeria, joyeria: Joyeria, tienda: TiendaMexicana }[giro];
+  const Demo = { barberia: Barberia, unas: Unas, gym: Gym, taller: Taller, optica: Optica, ropa: Ropa, perfumeria: Perfumeria, joyeria: Joyeria, tienda: TiendaMexicana, cerrajeria: Cerrajeria }[giro];
   const mensajeWa = negocio
     ? `Hola Omar, vi la demo que hiciste para ${negocio}. Me interesa platicarlo.`
     : `Hola Omar, vi la demo para ${info.plural}. Me interesa platicarlo.`;

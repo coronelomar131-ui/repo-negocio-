@@ -9,6 +9,7 @@ export const GIROS = {
   perfumeria: { plural: "perfumerías", nombre: "Perfumería", promesa: "Caja e inventario que te avisa qué se está acabando, con apartados y aviso por WhatsApp." },
   joyeria: { plural: "joyerías", nombre: "Joyería", promesa: "Inventario por pieza y apartados con abonos: ves cuánto debe cada cliente y le avisas por WhatsApp." },
   tienda: { plural: "tiendas", nombre: "Tienda", promesa: "Caja e inventario que te avisa qué se está acabando, con apartados y pedidos por WhatsApp." },
+  cerrajeria: { plural: "cerrajerías", nombre: "Cerrajería", promesa: "Servicios a domicilio con el avance de cada uno, aviso al cliente por WhatsApp y mostrador con inventario de chapas y llaves." },
 } as const;
 
 export type Giro = keyof typeof GIROS;
