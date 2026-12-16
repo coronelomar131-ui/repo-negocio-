@@ -7,7 +7,7 @@ import { Marca } from "@/components/Marca";
 import { SITIO, ligaWhatsApp } from "@/lib/sitio";
 import { GIROS, type Giro } from "@/lib/giros";
 import { Aviso, Burbuja, Chip, Pestanas, Tarjeta, pesos, useAviso } from "@/components/DemoPiezas";
-import { Cerrajeria, Joyeria, Optica, Perfumeria, Ropa, TiendaMexicana } from "@/components/DemoTiendas";
+import { Cerrajeria, Citas as CitasDemo, Joyeria, Pedidos as PedidosDemo, Optica, Perfumeria, Ropa, TiendaMexicana } from "@/components/DemoTiendas";
 
 
 /* ---------- barbería ---------- */
@@ -18,22 +18,38 @@ const SERVICIOS_BARBERIA = [
   { id: "combo", nombre: "Corte + barba", precio: 260 },
 ];
 
-function Barberia({ negocio, avisar }: { negocio: string; avisar: (m: string) => void }) {
+type CitaAgenda = { nombre: string; servicio: string; nueva?: boolean };
+const CITAS_BARBERIA: Record<string, CitaAgenda> = {
+  "10:00": { nombre: "Marco A.", servicio: "Corte" },
+  "11:00": { nombre: "Diego P.", servicio: "Barba" },
+  "13:00": { nombre: "Raúl M.", servicio: "Corte + barba" },
+};
+const SERVICIOS_ESTETICA = [
+  { id: "corte", nombre: "Corte de dama", precio: 250 },
+  { id: "tinte", nombre: "Tinte completo", precio: 750 },
+  { id: "peinado", nombre: "Peinado para evento", precio: 450 },
+];
+const CITAS_ESTETICA: Record<string, CitaAgenda> = {
+  "10:00": { nombre: "Gaby R.", servicio: "Tinte completo" },
+  "12:00": { nombre: "Lupita M.", servicio: "Corte de dama" },
+  "17:00": { nombre: "Fernanda S.", servicio: "Peinado para evento" },
+};
+function Estetica(p: { negocio: string; avisar: (m: string) => void }) {
+  return <Barberia {...p} servicios={SERVICIOS_ESTETICA} citasIniciales={CITAS_ESTETICA} />;
+}
+
+function Barberia({ negocio, avisar, servicios: SERVICIOS = SERVICIOS_BARBERIA, citasIniciales = CITAS_BARBERIA }: { negocio: string; avisar: (m: string) => void; servicios?: { id: string; nombre: string; precio: number }[]; citasIniciales?: Record<string, CitaAgenda> }) {
   const [vista, setVista] = useState<"cliente" | "agenda">("cliente");
-  const [citas, setCitas] = useState<Record<string, { nombre: string; servicio: string; nueva?: boolean }>>({
-    "10:00": { nombre: "Marco A.", servicio: "Corte" },
-    "11:00": { nombre: "Diego P.", servicio: "Barba" },
-    "13:00": { nombre: "Raúl M.", servicio: "Corte + barba" },
-  });
+  const [citas, setCitas] = useState<Record<string, CitaAgenda>>(citasIniciales);
   const horas = ["10:00", "11:00", "12:00", "13:00", "16:00", "17:00", "18:00"];
-  const [servicio, setServicio] = useState("combo");
+  const [servicio, setServicio] = useState(SERVICIOS[SERVICIOS.length - 1].id);
   const [hora, setHora] = useState<string | null>(null);
   const [nombre, setNombre] = useState("");
   const [hecha, setHecha] = useState<{ hora: string; nombre: string; servicio: string } | null>(null);
 
   const apartar = () => {
     if (!hora) return;
-    const s = SERVICIOS_BARBERIA.find((x) => x.id === servicio)!;
+    const s = SERVICIOS.find((x) => x.id === servicio)!;
     const quien = nombre.trim() || "Cliente";
     setCitas((c) => ({ ...c, [hora]: { nombre: quien, servicio: s.nombre, nueva: true } }));
     setHecha({ hora, nombre: quien, servicio: s.nombre });
@@ -49,7 +65,7 @@ function Barberia({ negocio, avisar }: { negocio: string; avisar: (m: string) =>
           <Tarjeta>
             <p className="etiqueta text-[0.62rem] text-tinta-3">1 · Servicio</p>
             <div className="mt-3 grid gap-2">
-              {SERVICIOS_BARBERIA.map((s) => (
+              {SERVICIOS.map((s) => (
                 <button key={s.id} onClick={() => setServicio(s.id)} aria-pressed={servicio === s.id}
                   className={`boton flex h-12 cursor-pointer items-center justify-between rounded-xl border px-4 text-sm ${servicio === s.id ? "border-tinta bg-papel font-semibold" : "border-linea"}`}>
                   {s.nombre} <span className="numeros">{pesos(s.precio)}</span>
@@ -319,13 +335,21 @@ function Taller({ negocio, avisar }: { negocio: string; avisar: (m: string) => v
   );
 }
 
+
+type DemoProps = { negocio: string; avisar: (m: string) => void };
+const Demo_taqueria = (p: DemoProps) => <PedidosDemo {...p} tipo="taqueria" />;
+const Demo_pizzeria = (p: DemoProps) => <PedidosDemo {...p} tipo="pizzeria" />;
+const Demo_pasteleria = (p: DemoProps) => <PedidosDemo {...p} tipo="pasteleria" />;
+const Demo_veterinaria = (p: DemoProps) => <CitasDemo {...p} tipo="veterinaria" />;
+const Demo_dentista = (p: DemoProps) => <CitasDemo {...p} tipo="dentista" />;
+
 /* ---------- página ---------- */
 
 export function DemoGiro({ giro, negocio }: { giro: Giro; negocio: string | null }) {
   const info = GIROS[giro];
   const nombre = negocio ?? `Tu ${info.nombre.toLowerCase()}`;
   const { aviso, mostrar } = useAviso();
-  const Demo = { barberia: Barberia, unas: Unas, gym: Gym, taller: Taller, optica: Optica, ropa: Ropa, perfumeria: Perfumeria, joyeria: Joyeria, tienda: TiendaMexicana, cerrajeria: Cerrajeria }[giro];
+  const Demo = { barberia: Barberia, unas: Unas, gym: Gym, taller: Taller, optica: Optica, ropa: Ropa, perfumeria: Perfumeria, joyeria: Joyeria, tienda: TiendaMexicana, cerrajeria: Cerrajeria, estetica: Estetica, taqueria: Demo_taqueria, pizzeria: Demo_pizzeria, pasteleria: Demo_pasteleria, veterinaria: Demo_veterinaria, dentista: Demo_dentista }[giro];
   const mensajeWa = negocio
     ? `Hola Omar, vi la demo que hiciste para ${negocio}. Me interesa platicarlo.`
     : `Hola Omar, vi la demo para ${info.plural}. Me interesa platicarlo.`;

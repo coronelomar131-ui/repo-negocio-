@@ -393,3 +393,272 @@ export function Cerrajeria(p: Props) {
     </div>
   );
 }
+
+/* ---------- pedidos: taquería, pizzería y pastelería ---------- */
+
+type Platillo = { id: string; nombre: string; detalle: string; precio: number };
+type Orden = { id: number; cliente: string; resumen: string; total: number; entrega: string; anticipo?: number; etapa: number };
+type ConfigPedidos = {
+  menu: Platillo[]; etapas: string[]; ordenes: Orden[]; ventasHoy: number; entregaNueva: string; anticipo?: boolean;
+  aviso: (o: Orden, etapa: string, negocio: string) => string | null;
+};
+
+const PEDIDOS: Record<"taqueria" | "pizzeria" | "pasteleria", ConfigPedidos> = {
+  taqueria: {
+    ventasHoy: 6420, entregaNueva: "A domicilio",
+    etapas: ["Recibido", "En el comal", "En camino", "Entregado"],
+    menu: [
+      { id: "a", nombre: "Orden de pastor", detalle: "5 tacos", precio: 85 },
+      { id: "b", nombre: "Orden de suadero", detalle: "5 tacos", precio: 90 },
+      { id: "c", nombre: "Gringa", detalle: "Pastor con queso", precio: 65 },
+      { id: "d", nombre: "Refresco", detalle: "600 ml", precio: 30 },
+    ],
+    ordenes: [
+      { id: 101, cliente: "Paco", resumen: "3 pastor, 2 refrescos", total: 315, entrega: "A domicilio", etapa: 1 },
+      { id: 102, cliente: "Jorge (Calle 12)", resumen: "2 suadero, 1 gringa", total: 245, entrega: "A domicilio", etapa: 0 },
+    ],
+    aviso: (o, e, n) => e === "En camino" ? `Hola ${o.cliente}, tu pedido de ${n} ya va en camino. Total ${pesos(o.total)}. ¡Provecho!` : e === "En el comal" ? `Hola ${o.cliente}, ya estamos preparando tu pedido en ${n}. Te avisamos cuando salga.` : null,
+  },
+  pizzeria: {
+    ventasHoy: 4890, entregaNueva: "A domicilio",
+    etapas: ["Recibido", "En el horno", "En camino", "Entregado"],
+    menu: [
+      { id: "a", nombre: "Pizza pepperoni", detalle: "Grande", precio: 189 },
+      { id: "b", nombre: "Pizza hawaiana", detalle: "Grande", precio: 199 },
+      { id: "c", nombre: "Pizza mexicana", detalle: "Familiar", precio: 249 },
+      { id: "d", nombre: "Refresco", detalle: "2 litros", precio: 45 },
+    ],
+    ordenes: [
+      { id: 201, cliente: "Sra. Ramírez", resumen: "1 mexicana familiar, 1 refresco", total: 294, entrega: "A domicilio", etapa: 1 },
+      { id: 202, cliente: "Iván", resumen: "2 pepperoni grandes", total: 378, entrega: "Pasa a recoger", etapa: 0 },
+    ],
+    aviso: (o, e, n) => e === "En camino" ? `Hola ${o.cliente}, tu pizza de ${n} ya va en camino. Total ${pesos(o.total)}.` : e === "En el horno" ? `Hola ${o.cliente}, tu pizza ya está en el horno en ${n}. Llega en unos 30 minutos.` : null,
+  },
+  pasteleria: {
+    ventasHoy: 3150, entregaNueva: "Sábado 11:00", anticipo: true,
+    etapas: ["Encargado", "En preparación", "Listo", "Entregado"],
+    menu: [
+      { id: "a", nombre: "Pastel tres leches", detalle: "20 personas", precio: 480 },
+      { id: "b", nombre: "Pastel de chocolate", detalle: "30 personas", precio: 650 },
+      { id: "c", nombre: "Pastel temático", detalle: "Decorado a mano", precio: 950 },
+      { id: "d", nombre: "Gelatinas", detalle: "Docena", precio: 180 },
+    ],
+    ordenes: [
+      { id: 301, cliente: "Karina L.", resumen: "Pastel temático (XV años)", total: 950, entrega: "Viernes 17:00", anticipo: 475, etapa: 1 },
+      { id: 302, cliente: "Don Raúl", resumen: "Tres leches + gelatinas", total: 660, entrega: "Sábado 10:00", anticipo: 330, etapa: 0 },
+    ],
+    aviso: (o, e, n) => e === "Listo" ? `Hola ${o.cliente}, ¡tu pedido de ${n} ya está listo! ${o.anticipo ? `Te quedan ${pesos(o.total - o.anticipo)} por pagar.` : ""} Puedes pasar por él.` : e === "En preparación" ? `Hola ${o.cliente}, ya estamos preparando tu ${o.resumen.toLowerCase()} para el ${o.entrega.toLowerCase()}.` : null,
+  },
+};
+
+export function Pedidos({ negocio, avisar, tipo }: Props & { tipo: keyof typeof PEDIDOS }) {
+  const cfg = PEDIDOS[tipo];
+  const [vista, setVista] = useState<"nuevo" | "pedidos">("pedidos");
+  const [ordenes, setOrdenes] = useState(cfg.ordenes);
+  const [carrito, setCarrito] = useState<Record<string, number>>({});
+  const [cliente, setCliente] = useState("");
+  const [ventas, setVentas] = useState(cfg.ventasHoy);
+  const [chat, setChat] = useState<{ quien: string; texto: string } | null>(null);
+  const total = Object.entries(carrito).reduce((s, [id, n]) => s + cfg.menu.find((m) => m.id === id)!.precio * n, 0);
+  const piezas = Object.values(carrito).reduce((s, n) => s + n, 0);
+  const ultima = cfg.etapas.length - 1;
+
+  const mover = (id: string, d: number) => setCarrito((c) => {
+    const n = Math.max(0, (c[id] ?? 0) + d);
+    const { [id]: _, ...resto } = c;
+    return n ? { ...resto, [id]: n } : resto;
+  });
+  const registrar = () => {
+    const resumen = Object.entries(carrito).map(([id, n]) => `${n} ${cfg.menu.find((m) => m.id === id)!.nombre.toLowerCase()}`).join(", ");
+    const o: Orden = { id: Math.max(...ordenes.map((x) => x.id)) + 1, cliente: cliente.trim() || "Cliente", resumen, total, entrega: cfg.entregaNueva, anticipo: cfg.anticipo ? Math.round(total / 2) : undefined, etapa: 0 };
+    setOrdenes((os) => [o, ...os]);
+    setCarrito({}); setCliente(""); setVista("pedidos");
+    setChat({ quien: o.cliente, texto: cfg.anticipo ? `Hola ${o.cliente}, quedó tu pedido en ${negocio} para el ${o.entrega.toLowerCase()}. Total ${pesos(o.total)}, anticipo ${pesos(o.anticipo!)}.` : `Hola ${o.cliente}, recibimos tu pedido en ${negocio}: ${resumen}. Total ${pesos(o.total)}.` });
+    avisar(`Pedido ${o.id} registrado`);
+  };
+  const avanzar = (o: Orden) => {
+    const etapa = Math.min(o.etapa + 1, ultima);
+    setOrdenes((os) => os.map((x) => (x.id === o.id ? { ...x, etapa } : x)));
+    if (etapa === ultima) setVentas((v) => v + o.total);
+    const t = cfg.aviso(o, cfg.etapas[etapa], negocio);
+    setChat(t ? { quien: o.cliente, texto: t } : null);
+    avisar(`Pedido ${o.id}: ${cfg.etapas[etapa]}`);
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-3">
+        <Tarjeta><p className="etiqueta text-[0.6rem] text-tinta-3">Vendido hoy</p><p className="numeros font-titulo mt-1 text-2xl font-bold text-verde">{pesos(ventas)}</p></Tarjeta>
+        <Tarjeta><p className="etiqueta text-[0.6rem] text-tinta-3">Pedidos activos</p><p className="numeros font-titulo mt-1 text-2xl font-bold">{ordenes.filter((o) => o.etapa < ultima).length}</p></Tarjeta>
+      </div>
+      <Pestanas valor={vista} cambiar={setVista} opciones={[{ id: "pedidos", texto: "Pedidos" }, { id: "nuevo", texto: "Nuevo pedido" }]} />
+      {vista === "nuevo" ? (
+        <Tarjeta>
+          <ul className="divide-y divide-linea">
+            {cfg.menu.map((m) => {
+              const n = carrito[m.id] ?? 0;
+              return (
+                <li key={m.id} className="flex items-center gap-3 py-3">
+                  <div className="flex-1"><p className="text-sm font-semibold">{m.nombre}</p><p className="text-xs text-tinta-3">{m.detalle}</p></div>
+                  <span className="numeros text-sm">{pesos(m.precio)}</span>
+                  <div className="flex items-center gap-1">
+                    <button aria-label={`Quitar ${m.nombre}`} onClick={() => mover(m.id, -1)} disabled={!n} className="boton grid size-9 cursor-pointer place-items-center rounded-full border border-linea disabled:opacity-30"><Minus className="size-4" aria-hidden="true" /></button>
+                    <span className="numeros w-5 text-center text-sm font-semibold">{n}</span>
+                    <button aria-label={`Agregar ${m.nombre}`} onClick={() => mover(m.id, 1)} className="boton grid size-9 cursor-pointer place-items-center rounded-full bg-tinta text-hoja"><Plus className="size-4" aria-hidden="true" /></button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <label htmlFor="cliente-pedido" className="etiqueta mt-4 block text-[0.62rem] text-tinta-3">Nombre del cliente</label>
+          <input id="cliente-pedido" value={cliente} onChange={(e) => setCliente(e.target.value)} placeholder="Ej. Mariana" className="mt-2 h-12 w-full rounded-xl border border-linea bg-papel px-4 text-base outline-none focus:border-tinta" />
+          <button onClick={registrar} disabled={!piezas} className="boton mt-4 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-naranja text-sm font-semibold text-hoja disabled:cursor-not-allowed disabled:opacity-40">
+            <ShoppingBag className="size-4" aria-hidden="true" /> {piezas ? `Registrar pedido · ${pesos(total)}` : "Agrega productos con +"}
+          </button>
+        </Tarjeta>
+      ) : ordenes.map((o) => (
+        <Tarjeta key={o.id} className={cfg.ordenes.some((x) => x.id === o.id) ? "" : "demo-entra"}>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="etiqueta text-[0.6rem] text-tinta-3">Pedido {o.id} · {o.entrega}</p>
+              <p className="font-titulo mt-1 text-lg font-bold">{o.cliente}</p>
+              <p className="text-sm text-tinta-2">{o.resumen}</p>
+            </div>
+            <div className="text-right"><p className="numeros text-sm font-semibold">{pesos(o.total)}</p>{o.anticipo ? <p className="numeros text-xs text-tinta-3">anticipo {pesos(o.anticipo)}</p> : null}</div>
+          </div>
+          <ol className="mt-4 grid grid-cols-4 gap-1" aria-label="Avance">
+            {cfg.etapas.map((e, i) => (
+              <li key={e}>
+                <span className={`block h-1.5 rounded-full transition-colors duration-300 ${i <= o.etapa ? (o.etapa === ultima ? "bg-verde" : "bg-naranja") : "bg-papel-2"}`} />
+                <span className={`mt-1.5 block text-[0.68rem] leading-tight ${i === o.etapa ? "font-semibold text-tinta" : "text-tinta-3"}`}>{e}</span>
+              </li>
+            ))}
+          </ol>
+          {o.etapa < ultima && (
+            <button onClick={() => avanzar(o)} className="boton mt-4 inline-flex h-10 cursor-pointer items-center rounded-full bg-tinta px-4 text-sm font-semibold text-hoja">Pasar a “{cfg.etapas[o.etapa + 1]}”</button>
+          )}
+        </Tarjeta>
+      ))}
+      {chat && <Burbuja quien={chat.quien}>{chat.texto}</Burbuja>}
+    </div>
+  );
+}
+
+/* ---------- citas: veterinaria y dentista ---------- */
+
+type Cita = { id: number; hora: string; quien: string; dueno?: string; motivo: string; estado: "pendiente" | "confirmada" | "atendida" };
+type Pendiente = { id: number; quien: string; dueno?: string; que: string; enviado?: boolean };
+type ConfigCitas = { citas: Cita[]; pendientes: Pendiente[]; tituloPend: string; contacto: (c: { quien: string; dueno?: string }) => string; confirmar: (c: Cita, n: string) => string; recordar: (p: Pendiente, n: string) => string; atendidaTexto: string };
+
+const CITAS: Record<"veterinaria" | "dentista", ConfigCitas> = {
+  veterinaria: {
+    tituloPend: "Vacunas por vencer",
+    contacto: (c) => c.dueno ?? c.quien,
+    citas: [
+      { id: 1, hora: "10:00", quien: "Firulais", dueno: "Sra. Pérez", motivo: "Consulta general", estado: "confirmada" },
+      { id: 2, hora: "11:30", quien: "Michi", dueno: "Andrés G.", motivo: "Esterilización", estado: "pendiente" },
+      { id: 3, hora: "13:00", quien: "Rocky", dueno: "Familia López", motivo: "Vacuna antirrábica", estado: "pendiente" },
+    ],
+    pendientes: [
+      { id: 1, quien: "Luna", dueno: "Paty R.", que: "Refuerzo de vacuna múltiple" },
+      { id: 2, quien: "Max", dueno: "Don Toño", que: "Desparasitación trimestral" },
+      { id: 3, quien: "Pelusa", dueno: "Karla M.", que: "Vacuna antirrábica anual" },
+    ],
+    confirmar: (c, n) => `Hola ${c.dueno}, te recordamos la cita de ${c.quien} hoy a las ${c.hora} en ${n} (${c.motivo.toLowerCase()}). ¿Nos confirmas? Responde SÍ.`,
+    recordar: (p, n) => `Hola ${p.dueno}, a ${p.quien} ya le toca: ${p.que.toLowerCase()}. ¿Te agendamos en ${n}? Tenemos lugar esta semana.`,
+    atendidaTexto: "Atendida",
+  },
+  dentista: {
+    tituloPend: "Limpiezas por agendar",
+    contacto: (c) => c.quien,
+    citas: [
+      { id: 1, hora: "09:30", quien: "Mariana T.", motivo: "Limpieza dental", estado: "confirmada" },
+      { id: 2, hora: "11:00", quien: "Roberto S.", motivo: "Resina", estado: "pendiente" },
+      { id: 3, hora: "16:00", quien: "Ximena A.", motivo: "Revisión de brackets", estado: "pendiente" },
+    ],
+    pendientes: [
+      { id: 1, quien: "Luis E.", que: "Limpieza semestral (última hace 7 meses)" },
+      { id: 2, quien: "Sofía R.", que: "Ajuste de brackets del mes" },
+      { id: 3, quien: "Don Ernesto", que: "Revisión de prótesis" },
+    ],
+    confirmar: (c, n) => `Hola ${c.quien}, te recordamos tu cita hoy a las ${c.hora} en ${n} (${c.motivo.toLowerCase()}). ¿Nos confirmas? Responde SÍ.`,
+    recordar: (p, n) => `Hola ${p.quien}, te escribimos de ${n}: ya te toca ${p.que.split(" (")[0].toLowerCase()}. ¿Te agendamos? Tenemos lugar esta semana.`,
+    atendidaTexto: "Atendido",
+  },
+};
+
+export function Citas({ negocio, avisar, tipo }: Props & { tipo: keyof typeof CITAS }) {
+  const cfg = CITAS[tipo];
+  const [vista, setVista] = useState<"agenda" | "pendientes">("agenda");
+  const [citas, setCitas] = useState(cfg.citas);
+  const [pend, setPend] = useState(cfg.pendientes);
+  const [chat, setChat] = useState<{ quien: string; texto: string } | null>(null);
+
+  const confirmar = (c: Cita) => {
+    setCitas((cs) => cs.map((x) => (x.id === c.id ? { ...x, estado: "confirmada" } : x)));
+    setChat({ quien: cfg.contacto(c), texto: cfg.confirmar(c, negocio) });
+    avisar(`Recordatorio enviado a ${cfg.contacto(c)}`);
+  };
+  const atender = (c: Cita) => {
+    setCitas((cs) => cs.map((x) => (x.id === c.id ? { ...x, estado: "atendida" } : x)));
+    setChat(null);
+    avisar(`${c.quien}: ${cfg.atendidaTexto.toLowerCase()}`);
+  };
+  const recordar = (p: Pendiente) => {
+    setPend((ps) => ps.map((x) => (x.id === p.id ? { ...x, enviado: true } : x)));
+    setChat({ quien: cfg.contacto(p), texto: cfg.recordar(p, negocio) });
+    avisar(`Recordatorio enviado a ${cfg.contacto(p)}`);
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-3">
+        <Tarjeta><p className="etiqueta text-[0.6rem] text-tinta-3">Citas hoy</p><p className="numeros font-titulo mt-1 text-2xl font-bold">{citas.length}</p></Tarjeta>
+        <Tarjeta><p className="etiqueta text-[0.6rem] text-tinta-3">Sin confirmar</p><p className={`numeros font-titulo mt-1 text-2xl font-bold ${citas.some((c) => c.estado === "pendiente") ? "text-naranja" : ""}`}>{citas.filter((c) => c.estado === "pendiente").length}</p></Tarjeta>
+      </div>
+      <Pestanas valor={vista} cambiar={setVista} opciones={[{ id: "agenda", texto: "Agenda de hoy" }, { id: "pendientes", texto: cfg.tituloPend }]} />
+      {vista === "agenda" ? (
+        <Tarjeta>
+          <ul className="divide-y divide-linea">
+            {citas.map((c) => (
+              <li key={c.id} className="py-3">
+                <div className="flex items-start gap-3">
+                  <span className="numeros w-12 pt-0.5 text-sm text-tinta-3">{c.hora}</span>
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold">{c.quien}{c.dueno ? <span className="font-normal text-tinta-3"> · {c.dueno}</span> : null}</p>
+                    <p className="text-sm text-tinta-2">{c.motivo}</p>
+                  </div>
+                  <Chip tono={c.estado === "atendida" ? "verde" : c.estado === "confirmada" ? "ambar" : "gris"}>{c.estado === "atendida" ? cfg.atendidaTexto : c.estado === "confirmada" ? "Confirmada" : "Sin confirmar"}</Chip>
+                </div>
+                {c.estado !== "atendida" && (
+                  <div className="mt-3 flex flex-wrap gap-2 pl-15">
+                    {c.estado === "pendiente" ? (
+                      <button onClick={() => confirmar(c)} className="boton inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-naranja px-4 text-sm font-semibold text-hoja"><Send className="size-4" aria-hidden="true" /> Mandar recordatorio</button>
+                    ) : (
+                      <button onClick={() => atender(c)} className="boton inline-flex h-10 cursor-pointer items-center rounded-full border border-tinta px-4 text-sm font-semibold">Marcar {cfg.atendidaTexto.toLowerCase()}</button>
+                    )}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </Tarjeta>
+      ) : (
+        <Tarjeta>
+          <p className="text-sm text-tinta-2">Un mensaje a tiempo y regresan solos.</p>
+          <ul className="mt-2 divide-y divide-linea">
+            {pend.map((p) => (
+              <li key={p.id} className="flex items-center gap-3 py-3">
+                <div className="flex-1"><p className="text-sm font-semibold">{p.quien}{p.dueno ? <span className="font-normal text-tinta-3"> · {p.dueno}</span> : null}</p><p className="text-xs text-tinta-3">{p.que}</p></div>
+                {p.enviado ? <Chip tono="verde">Avisado</Chip> : (
+                  <button onClick={() => recordar(p)} className="boton inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-naranja px-4 text-sm font-semibold text-hoja"><Send className="size-4" aria-hidden="true" /> Recordar</button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </Tarjeta>
+      )}
+      {chat && <Burbuja quien={chat.quien}>{chat.texto}</Burbuja>}
+    </div>
+  );
+}

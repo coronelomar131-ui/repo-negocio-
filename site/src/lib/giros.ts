@@ -10,6 +10,12 @@ export const GIROS = {
   joyeria: { plural: "joyerías", nombre: "Joyería", promesa: "Inventario por pieza y apartados con abonos: ves cuánto debe cada cliente y le avisas por WhatsApp." },
   tienda: { plural: "tiendas", nombre: "Tienda", promesa: "Caja e inventario que te avisa qué se está acabando, con apartados y pedidos por WhatsApp." },
   cerrajeria: { plural: "cerrajerías", nombre: "Cerrajería", promesa: "Aperturas de carros y motos, cambios de combinación y duplicados: cada servicio con su avance, aviso al cliente por WhatsApp y lo cobrado del día." },
+  estetica: { plural: "estéticas", nombre: "Estética", promesa: "Tus clientas apartan su cita solas y les llega su recordatorio por WhatsApp." },
+  taqueria: { plural: "taquerías", nombre: "Taquería", promesa: "Pedidos para llevar y a domicilio con su avance, aviso al cliente por WhatsApp y lo vendido del día." },
+  pizzeria: { plural: "pizzerías", nombre: "Pizzería", promesa: "Pedidos con su avance, aviso al cliente por WhatsApp cuando sale su pizza y lo vendido del día." },
+  pasteleria: { plural: "pastelerías", nombre: "Pastelería", promesa: "Pedidos por encargo con fecha de entrega y anticipo, y aviso al cliente cuando su pastel está listo." },
+  veterinaria: { plural: "veterinarias", nombre: "Veterinaria", promesa: "Agenda de citas, recordatorio por WhatsApp y aviso cuando le toca vacuna a cada mascota." },
+  dentista: { plural: "consultorios dentales", nombre: "Consultorio", promesa: "Agenda de citas, confirmación por WhatsApp y recordatorio de limpieza a cada paciente." },
 } as const;
 
 export type Giro = keyof typeof GIROS;

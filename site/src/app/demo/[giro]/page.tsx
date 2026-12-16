@@ -35,7 +35,7 @@ export default async function PaginaDemo({ params, searchParams }: { params: Par
   const { giro } = await params;
   if (!(giro in GIROS)) notFound();
   return (
-    <Suspense fallback={<DemoGiro giro={giro as Giro} negocio={null} />}>
+    <Suspense fallback={<Cargando />}>
       <ConNombre giro={giro as Giro} searchParams={searchParams} />
     </Suspense>
   );
@@ -44,4 +44,12 @@ export default async function PaginaDemo({ params, searchParams }: { params: Par
 async function ConNombre({ giro, searchParams }: { giro: Giro; searchParams: Busqueda }) {
   const negocio = limpiar((await searchParams).n);
   return <DemoGiro giro={giro} negocio={negocio} />;
+}
+
+function Cargando() {
+  return (
+    <main className="grid min-h-dvh place-items-center px-4" aria-busy="true">
+      <p className="etiqueta text-tinta-3">Cargando demo…</p>
+    </main>
+  );
 }
