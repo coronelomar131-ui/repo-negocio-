@@ -311,43 +311,41 @@ export function Optica({ negocio, avisar }: Props) {
 /* ---------- cerrajería: servicios a domicilio + mostrador ---------- */
 
 const ETAPAS_SERVICIO = ["Recibido", "En camino", "Terminado"] as const;
-type Servicio = { id: number; cliente: string; trabajo: string; colonia: string; total: number; urgente?: boolean; etapa: number; tecnico?: string };
-const TECNICOS = ["Juan", "Pedro"];
+type Servicio = { id: number; cliente: string; trabajo: string; colonia: string; total: number; urgente?: boolean; etapa: number };
 
 const MOSTRADOR: Config = {
-  ventasHoy: 2860, abono: 200, proveedor: "Proveedor de chapas",
+  ventasHoy: 1340, abono: 200, proveedor: "Proveedor",
   productos: [
-    { id: "a", nombre: "Duplicado de llave sencilla", detalle: "Llave de puerta", precio: 35, stock: 40, minimo: 10 },
-    { id: "b", nombre: "Duplicado de llave de auto", detalle: "Sin chip", precio: 120, stock: 12, minimo: 4 },
-    { id: "c", nombre: "Chapa de sobreponer", detalle: "Con 3 llaves", precio: 480, stock: 3, minimo: 2 },
-    { id: "d", nombre: "Candado de alta seguridad", detalle: "60 mm", precio: 390, stock: 5, minimo: 2 },
+    { id: "a", nombre: "Duplicado de llave sencilla", detalle: "Puerta o candado", precio: 35, stock: 40, minimo: 10 },
+    { id: "b", nombre: "Duplicado de llave de carro", detalle: "Sin chip", precio: 150, stock: 12, minimo: 4 },
+    { id: "c", nombre: "Duplicado de llave de moto", detalle: "Llave en bruto", precio: 90, stock: 8, minimo: 3 },
+    { id: "d", nombre: "Chapa de sobreponer", detalle: "Con 3 llaves", precio: 480, stock: 3, minimo: 2 },
   ],
   apartados: [
-    { id: 1, cliente: "Edificio Álamos 12", pieza: "Cambio de 8 chapas", total: 4800, abonado: 2400 },
-    { id: 2, cliente: "Sra. Gómez", pieza: "Chapa de seguridad multipunto", total: 2900, abonado: 1000 },
+    { id: 1, cliente: "Edificio Álamos 12", pieza: "Cambio de combinación de 6 chapas", total: 2700, abonado: 1350 },
+    { id: 2, cliente: "Sra. Gómez", pieza: "Chapa de seguridad nueva", total: 1600, abonado: 600 },
   ],
 };
 
 function Domicilio({ negocio, avisar }: Props) {
   const [servicios, setServicios] = useState<Servicio[]>([
-    { id: 1, cliente: "Andrea M.", trabajo: "Apertura de puerta (se quedó afuera)", colonia: "Narvarte", total: 450, urgente: true, etapa: 0 },
-    { id: 2, cliente: "Carlos R.", trabajo: "Cambio de chapa principal", colonia: "Del Valle", total: 850, etapa: 1, tecnico: "Juan" },
-    { id: 3, cliente: "Oficinas Insurgentes", trabajo: "Apertura de caja fuerte", colonia: "Nápoles", total: 1800, etapa: 0 },
+    { id: 1, cliente: "Andrea M.", trabajo: "Apertura de carro (llaves adentro)", colonia: "Narvarte", total: 500, urgente: true, etapa: 0 },
+    { id: 2, cliente: "Carlos R.", trabajo: "Apertura de moto", colonia: "Del Valle", total: 400, etapa: 0 },
+    { id: 3, cliente: "Laura P.", trabajo: "Cambio de combinación de chapa", colonia: "Portales", total: 450, etapa: 1 },
   ]);
   const [chat, setChat] = useState<{ quien: string; texto: string } | null>(null);
   const cobrado = servicios.filter((s) => s.etapa === 2).reduce((t, s) => t + s.total, 0);
 
   const avanzar = (s: Servicio) => {
     const etapa = Math.min(s.etapa + 1, 2);
-    const tecnico = s.tecnico ?? TECNICOS[s.id % TECNICOS.length];
-    setServicios((ss) => ss.map((x) => (x.id === s.id ? { ...x, etapa, tecnico } : x)));
+    setServicios((ss) => ss.map((x) => (x.id === s.id ? { ...x, etapa } : x)));
     setChat({
       quien: s.cliente,
       texto: etapa === 1
-        ? `Hola ${s.cliente}, de ${negocio}. ${tecnico} ya va en camino a ${s.colonia}, llega en unos 20 minutos. El servicio queda en ${pesos(s.total)}.`
-        : `Gracias ${s.cliente}. Quedó listo tu servicio de ${negocio}: ${s.trabajo.toLowerCase()}, ${pesos(s.total)}. Cualquier cosa con tus chapas, aquí estamos.`,
+        ? `Hola ${s.cliente}, de ${negocio}. Ya vamos en camino a ${s.colonia}, llegamos en unos 20 minutos. El servicio queda en ${pesos(s.total)}.`
+        : `Gracias ${s.cliente}. Quedó listo tu servicio de ${negocio}: ${s.trabajo.toLowerCase()}, ${pesos(s.total)}. Cualquier cosa con tus llaves o chapas, aquí estamos.`,
     });
-    avisar(etapa === 1 ? `${tecnico} va en camino con ${s.cliente}` : `Servicio terminado · ${pesos(s.total)}`);
+    avisar(etapa === 1 ? `Cliente avisado: van en camino` : `Servicio terminado · ${pesos(s.total)}`);
   };
 
   return (
@@ -360,7 +358,7 @@ function Domicilio({ negocio, avisar }: Props) {
         <Tarjeta key={s.id}>
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="etiqueta text-[0.6rem] text-tinta-3">{s.colonia}{s.tecnico ? ` · ${s.tecnico}` : ""}</p>
+              <p className="etiqueta text-[0.6rem] text-tinta-3">{s.colonia}</p>
               <p className="font-titulo mt-1 text-lg font-bold">{s.cliente}</p>
               <p className="text-sm text-tinta-2">{s.trabajo}</p>
             </div>
@@ -376,7 +374,7 @@ function Domicilio({ negocio, avisar }: Props) {
           </ol>
           {s.etapa < 2 && (
             <button onClick={() => avanzar(s)} className="boton mt-4 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-tinta px-4 text-sm font-semibold text-hoja">
-              <Send className="size-4" aria-hidden="true" /> {s.etapa === 0 ? "Mandar técnico y avisar" : "Marcar terminado"}
+              <Send className="size-4" aria-hidden="true" /> {s.etapa === 0 ? "Salir y avisar al cliente" : "Marcar terminado"}
             </button>
           )}
         </Tarjeta>
