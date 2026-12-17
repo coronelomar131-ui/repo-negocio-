@@ -469,7 +469,7 @@ export function Pedidos({ negocio, avisar, tipo }: Props & { tipo: keyof typeof 
     return n ? { ...resto, [id]: n } : resto;
   });
   const registrar = () => {
-    const resumen = Object.entries(carrito).map(([id, n]) => `${n} ${cfg.menu.find((m) => m.id === id)!.nombre.toLowerCase()}`).join(", ");
+    const resumen = Object.entries(carrito).map(([id, n]) => `${n}× ${cfg.menu.find((m) => m.id === id)!.nombre.toLowerCase()}`).join(", ");
     const o: Orden = { id: Math.max(...ordenes.map((x) => x.id)) + 1, cliente: cliente.trim() || "Cliente", resumen, total, entrega: cfg.entregaNueva, anticipo: cfg.anticipo ? Math.round(total / 2) : undefined, etapa: 0 };
     setOrdenes((os) => [o, ...os]);
     setCarrito({}); setCliente(""); setVista("pedidos");
