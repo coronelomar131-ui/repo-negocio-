@@ -8,7 +8,7 @@ b=HEAD.replace('</style>',extra+'</style>')+f'''<div class="cv"><div class="cab"
 <p class="contacto">Ciudad de México · omar@tallerdigitalomar.com · WhatsApp 56 6737 6938 · tallerdigitalomar.com</p></div>{LOGO}</div>
 <div class="grid"><div>
 <h2>Perfil</h2>
-<p>Hago sistemas web para negocios mexicanos: ventas, inventario, cobranza, citas y cobros con link, conectados a WhatsApp, Mercado Pago y Mercado Libre. Empiezo por entender cómo trabaja el negocio hoy y diseño la herramienta a partir de eso, para que la usen desde el celular o la compu sin capacitación larga.</p>
+<p>Hago sistemas web para negocios mexicanos: ventas, inventario, cobranza, citas y cobros con link, conectados a WhatsApp, Mercado Pago y Mercado Libre. Trabajo con un flujo de desarrollo asistido por IA, lo que me permite entregar rápido y a buen precio. Empiezo por entender cómo trabaja el negocio hoy y diseño la herramienta a partir de eso, para que la usen desde el celular o la compu sin capacitación larga.</p>
 <h2>Experiencia</h2>
 <div class="proy"><b>Fundador y desarrollador · Taller Digital by Omar</b> <span class="mono" style="color:#8a8276">2026 – hoy</span>
 <p>Diseño, desarrollo y despliegue de sistemas a la medida para pequeños negocios en CDMX. Atiendo al cliente de punta a punta: levantamiento, propuesta, desarrollo, capacitación y soporte.</p></div>
@@ -22,8 +22,8 @@ b=HEAD.replace('</style>',extra+'</style>')+f'''<div class="cv"><div class="cab"
 <div class="proy"><b>Comandero para restaurantes</b> · proyecto propio
 <p>Toma de órdenes por mesa, envío a cocina y corte de caja, pensado para fondas y restaurantes pequeños.</p></div>
 </div><div>
-<h2>Tecnologías</h2>
-<ul><li>JavaScript y TypeScript</li><li>React y Next.js</li><li>HTML, CSS y Tailwind</li><li>Supabase y Firebase</li><li>REST APIs</li><li>Vercel (despliegue y dominios)</li></ul>
+<h2>Stack de trabajo</h2>
+<ul><li>JavaScript y TypeScript</li><li>React y Next.js</li><li>HTML, CSS y Tailwind</li><li>Supabase y Firebase</li><li>REST APIs</li><li>Vercel (despliegue y dominios)</li><li>Desarrollo asistido por IA (Claude Code)</li></ul>
 <h2>Integraciones</h2>
 <ul><li>Mercado Pago (cobros con link y webhooks)</li><li>WhatsApp (mensajes y PDF)</li><li>Mercado Libre</li><li>Correo con dominio propio</li></ul>
 <h2>Lo que entrego</h2>
