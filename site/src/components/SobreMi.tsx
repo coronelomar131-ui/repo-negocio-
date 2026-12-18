@@ -1,0 +1,19 @@
+import { Revelar } from "./Revelar";
+
+/** Quién está detrás del taller. Cuando Omar mande su foto, va en una columna a la izquierda. */
+export function SobreMi() {
+  return (
+    <section aria-labelledby="sobre-t" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+      <div className="max-w-3xl">
+        <Revelar>
+          <p className="etiqueta text-naranja">Quién hace los sistemas</p>
+          <h2 id="sobre-t" className="font-titulo mt-3 text-fluid-xl font-bold leading-[1.02] text-balance">Soy Omar. Hago sistemas para negocios como el tuyo.</h2>
+          <div className="mt-6 max-w-[60ch] space-y-4 text-fluid-base leading-relaxed text-tinta-2">
+            <p>Empecé por necesidad: el negocio de autopartes que conozco por dentro se estaba ahogando en notas, hojas de Excel y mensajes. Ningún programa de catálogo le quedaba, así que lo construí a la medida. Hoy ese sistema lleva ventas, inventario, Mercado Libre y cobranza, y el equipo lo usa todos los días.</p>
+            <p>Así trabajo con cada cliente: entro a ver cómo se mueve tu negocio, te pregunto lo que nadie te pregunta y hago el sistema alrededor de eso. Si algo no se usa, sobra.</p>
+          </div>
+        </Revelar>
+      </div>
+    </section>
+  );
+}
